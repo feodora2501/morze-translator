@@ -1,11 +1,14 @@
 import json
 import time
+from pathlib import Path
 
-from sounds import play_beep_sound, play_bep_sound
+from morze.sounds import play_beep_sound, play_bep_sound
 
 
 def load_chars():
-    with open("charaters.json") as f:
+    chars_path = Path(__file__).parent / "charaters.json" 
+    
+    with chars_path.open(encoding="utf-8") as f:
         chars = json.load(f)
         return chars
 
